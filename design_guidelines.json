@@ -1,0 +1,158 @@
+{
+  "project_name": "PARIS Compliance AI",
+  "theme": "dark",
+  "typography": {
+    "strategy": "The 'Old Money Tech' / 'Swiss Brutalist' hybrid variant for Maritime Operations. Authoritative headings combined with sterile mono for precise data density.",
+    "fonts": {
+      "headings": {
+        "family": "Chivo",
+        "fallback": "Cabinet Grotesk, sans-serif",
+        "description": "Sturdy, structural sans-serif to provide an authoritative command-center feel for headers."
+      },
+      "body": {
+        "family": "Inter",
+        "fallback": "system-ui, sans-serif",
+        "description": "High legibility for general text blocks."
+      },
+      "data_and_mono": {
+        "family": "JetBrains Mono",
+        "fallback": "Space Mono, monospace",
+        "description": "Crucial for all numeric data, risk scores, vessel coordinates, and tabular data. Enhances the maritime tactical feel."
+      }
+    },
+    "hierarchy_rules": {
+      "h1": "text-4xl sm:text-5xl font-black tracking-tight leading-none",
+      "h2": "text-2xl sm:text-3xl font-bold tracking-tight",
+      "h3": "text-xl sm:text-2xl font-semibold",
+      "h4": "text-lg sm:text-xl font-medium",
+      "body": "text-sm sm:text-base text-slate-300 leading-relaxed",
+      "mono_data": "font-mono text-sm tracking-tight",
+      "labels": "uppercase text-xs font-mono tracking-[0.2em] text-slate-400"
+    }
+  },
+  "colors": {
+    "strategy": "The 'Performance Pro' (Tactical Maritime Variant). Avoids pure black. Utilizes deep ocean navy, structural grays, and brass/amber accents for critical actions, mimicking a ship's night bridge / radar UI.",
+    "palette": {
+      "background": {
+        "hex": "#060B19",
+        "tailwind": "bg-[#060B19]",
+        "description": "Midnight Ocean. Core background. Not pure black."
+      },
+      "surface": {
+        "hex": "#0D1526",
+        "tailwind": "bg-[#0D1526]",
+        "description": "Deep Navy. Used for cards, panels, and sidebars."
+      },
+      "surface_hover": {
+        "hex": "#141E33",
+        "tailwind": "bg-[#141E33]",
+        "description": "Lighter navy for hover states."
+      },
+      "primary": {
+        "hex": "#D4AF37",
+        "tailwind": "bg-[#D4AF37]",
+        "description": "Brass. Primary action color, accents, and high-level markers."
+      },
+      "accent": {
+        "hex": "#F5A623",
+        "tailwind": "bg-[#F5A623]",
+        "description": "Amber. Used for warnings, medium risk indicators."
+      },
+      "success": {
+        "hex": "#32CD32",
+        "tailwind": "bg-[#32CD32]",
+        "description": "Radar Green. Used for compliance, safe status, and active systems."
+      },
+      "danger": {
+        "hex": "#FF3B30",
+        "tailwind": "bg-[#FF3B30]",
+        "description": "Alert Red. Used for critical deficiencies and severe risks."
+      },
+      "border": {
+        "hex": "rgba(255, 255, 255, 0.1)",
+        "tailwind": "border-white/10",
+        "description": "Subtle structured dividers."
+      },
+      "text_primary": {
+        "hex": "#F8FAFC",
+        "tailwind": "text-slate-50",
+        "description": "High contrast for primary readability."
+      },
+      "text_secondary": {
+        "hex": "#94A3B8",
+        "tailwind": "text-slate-400",
+        "description": "Secondary data points."
+      }
+    }
+  },
+  "visual_enhancers": {
+    "surfaces": "Grid Borders (The 'Technical' Look). Expose the skeleton, use `border-collapse` style where applicable, subtle 1px inner borders. Sharp corners or very subtle rounding (`rounded-sm` max 4px).",
+    "textures": "Subtle noise overlay (opacity 2-3%) to kill flat digital feel. Represents the maritime hardware environment.",
+    "shadows": "Minimal. Rely on 1px borders and slight background color differentiation rather than heavy drop shadows to create hierarchy. 'Inner Glow' highlights for active items."
+  },
+  "components": {
+    "strategy": "Custom layout for Dashboard, highly customized Shadcn UI for logic components.",
+    "buttons": "Rectangular, sharp, tactical. Primary buttons use Brass background with Midnight text. Include a subtle 1px border. Hover states lift slightly and brighten.",
+    "cards": "Flat solid surfaces (`bg-[#0D1526]`), 1px `border-white/10`, no shadow. Grid items can share borders.",
+    "navigation": "Solid background sidebar or top nav (`bg-[#060B19]`), strict hierarchy. Highlight active route with Brass left-border or text-color.",
+    "inputs": "Flat, sharp borders (`border-white/20`), text color white, focus state `ring-1 ring-[#D4AF37] border-[#D4AF37]`.",
+    "charts": "Recharts. Use monochrome grids (white/5) and data lines in Brass, Amber, Radar Green, Alert Red. Disable default tooltips and build custom tactical-looking tooltips.",
+    "icons": "Phosphor Icons (@phosphor-icons/react). Duotone or regular weight for dense tactical interfaces."
+  },
+  "grids_layouts": {
+    "spacing": "Dense but legible. Tailwind scale `p-4`, `p-6` for dashboard cards. For landing page, generous spacing `p-16`, `p-24`.",
+    "dashboard_grid": "High Density Grid (Data Correlation). Base grid `grid-cols-12`. Gap tight (`gap-4` or `gap-6`). Summary stats `col-span-3`, Charts `col-span-8` or `col-span-12`, Feeds `col-span-4`.",
+    "alignment": "Left-align dense content and tabular data. Only center-align empty states or specific modal prompts."
+  },
+  "motion": {
+    "strategy": "Minimalist and precise micro-interactions.",
+    "interactions": "Hover states must explicitly set text and background color. Subtle scale (`scale-[1.01]`) for cards.",
+    "transitions": "Use specific transition properties (`transition-colors duration-200`, `transition-transform duration-300`). NO `transition-all`."
+  },
+  "accessibility": {
+    "contrast": "Ensure 4.5:1 ratio for text. 'Brass' and 'Radar Green' must be tested against deep navy background. Use `text-slate-50` on colored buttons for contrast.",
+    "testing": "All interactive elements MUST have `data-testid` (e.g., `data-testid=\"upload-report-button\"`).",
+    "focus": "Clear focus rings `focus:ring-2 focus:ring-[#D4AF37] focus:outline-none`."
+  },
+  "media": {
+    "images": "Use provided URLs. Ensure an overlay (`bg-[#060B19]/60`) over images if text is placed on top.",
+    "maps": "Use `react-simple-maps` with a custom dark topology. Oceans in `#060B19`, land in `#141E33`, borders in `rgba(255,255,255,0.1)`. Ship markers in Brass/Amber/Red depending on risk."
+  },
+  "image_urls": {
+    "cargo_ship_open_sea": {
+      "url": "https://images.pexels.com/photos/35982637/pexels-photo-35982637.jpeg",
+      "description": "Large container ship in open sea. Use for Landing Page Hero background or Ship Profile default header.",
+      "category": "Hero / Background"
+    },
+    "cargo_ships_aerial": {
+      "url": "https://images.pexels.com/photos/36112907/pexels-photo-36112907.jpeg",
+      "description": "Multiple ships navigating. Great for 'Fleet Overview' or Marketing section.",
+      "category": "Marketing / Feature"
+    },
+    "shipping_port_sunrise": {
+      "url": "https://images.pexels.com/photos/14020705/pexels-photo-14020705.jpeg",
+      "description": "Bustling port with colorful containers. Use for 'Port State Control' analysis sections or Login screen background.",
+      "category": "Login / Port Control"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Install required libraries: `recharts`, `lucide-react`, `clsx`, `tailwind-merge`, `react-simple-maps`.",
+    "Use Phosphor icons or Lucide-react for all standard iconography. No emojis for icons.",
+    "Implement the 'PARIS Compliance AI' dashboard using the 'High Density Grid' protocol. Maintain strict alignment and sharp rectangular corners (rounded-sm max).",
+    "Enforce dark mode permanently or set it as default. The UI should look like a ship's nighttime tactical bridge.",
+    "For the 'Live Ship Map', utilize `react-simple-maps` with the dark color palette specified in the media section to fit the tactical theme seamlessly.",
+    "Use the exact image URLs provided. Do NOT use placeholders.",
+    "Add a subtle grain overlay (`pointer-events-none fixed inset-0 opacity-5 mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]`) for the tactical maritime feel.",
+    "Ensure the PDF Report Upload zone feels technical (dashed borders `border-white/20`, icon, clear mono-font instructions)."
+  ],
+  "universal_guidelines_for_main_agent": [
+    "Do not apply `transition: all`. Target specific properties like `transition-colors`, `transition-transform`.",
+    "Never center-align the main app container. Retain standard block flow.",
+    "All interactive and key informational elements MUST include a `data-testid` attribute (e.g. `data-testid=\"login-submit\"`).",
+    "Use Sonner for all toast notifications. They should match the dark, technical UI (e.g., Brass border for warnings, Radar Green for success).",
+    "Never use pure black (`#000000`). Always use tinted darks like `#060B19`.",
+    "Don't make generic centered layouts. Use grid structures with asymmetry where appropriate, though data dashboards require alignment.",
+    "Never use AI assistant emojis 🤖🧠💭💡 for icons. Use clean SVG icons.",
+    "Avoid fully transparent backgrounds for overlays, sidebars, and dropdowns. Use solid backgrounds matching the surface color (`#0D1526`)."
+  ]
+}

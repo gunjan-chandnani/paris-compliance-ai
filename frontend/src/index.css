@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap");
+
+:root {
+    --bg: #060b19;
+    --surface: #0d1526;
+    --surface-2: #141e33;
+    --brass: #d4af37;
+    --amber: #f5a623;
+    --radar: #32cd32;
+    --alert: #ff3b30;
+    --border: rgba(255, 255, 255, 0.1);
+    --text-1: #f8fafc;
+    --text-2: #94a3b8;
+}
+
+html,
+body,
+#root {
+    background: var(--bg);
+    color: var(--text-1);
+    font-family: "Inter", system-ui, sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+    font-family: "Chivo", sans-serif;
+    letter-spacing: -0.01em;
+}
+.font-mono {
+    font-family: "JetBrains Mono", monospace;
+}
+.font-label {
+    font-family: "JetBrains Mono", monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.7rem;
+    color: var(--text-2);
+}
+
+.grain {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.3);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.5);
+}
+
+/* utility classes */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+.card-hover {
+    transition:
+        background-color 0.2s,
+        transform 0.3s;
+}
+.card-hover:hover {
+    background: var(--surface-2);
+    transform: scale(1.005);
+}
+.btn-primary {
+    background: var(--brass);
+    color: #060b19;
+    font-weight: 700;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+    transition:
+        background-color 0.15s,
+        transform 0.15s;
+    font-family: "Chivo", sans-serif;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+.btn-primary:hover:not(:disabled) {
+    background: #e5c34a;
+}
+.btn-primary:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+.btn-ghost {
+    background: transparent;
+    color: var(--text-1);
+    border: 1px solid var(--border);
+    padding: 0.55rem 1rem;
+    border-radius: 3px;
+    font-family: "Chivo", sans-serif;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    transition:
+        background-color 0.15s,
+        border-color 0.15s;
+}
+.btn-ghost:hover {
+    background: var(--surface-2);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+.input {
+    width: 100%;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-1);
+    padding: 0.65rem 0.85rem;
+    border-radius: 3px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.85rem;
+    outline: none;
+    transition:
+        border-color 0.15s,
+        box-shadow 0.15s;
+}
+.input:focus {
+    border-color: var(--brass);
+    box-shadow: 0 0 0 1px var(--brass);
+}
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+.chip-danger {
+    color: #ff8177;
+    border-color: rgba(255, 59, 48, 0.4);
+    background: rgba(255, 59, 48, 0.08);
+}
+.chip-warn {
+    color: #f5a623;
+    border-color: rgba(245, 166, 35, 0.4);
+    background: rgba(245, 166, 35, 0.08);
+}
+.chip-ok {
+    color: #32cd32;
+    border-color: rgba(50, 205, 50, 0.4);
+    background: rgba(50, 205, 50, 0.08);
+}
+.chip-brass {
+    color: var(--brass);
+    border-color: rgba(212, 175, 55, 0.4);
+    background: rgba(212, 175, 55, 0.08);
+}
+
+/* radar pulse for ship markers */
+@keyframes pulse-ring {
+    0% {
+        transform: scale(0.8);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(2.6);
+        opacity: 0;
+    }
+}
+.ship-pulse {
+    animation: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    transform-origin: center;
+}
+
+/* staggered entrance */
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.fade-up {
+    animation: fade-up 0.5s ease-out both;
+}
