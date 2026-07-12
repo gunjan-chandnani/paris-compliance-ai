@@ -261,21 +261,33 @@ http://localhost:3000
 
 # Screenshots
 
-Add screenshots here.
+## Login Page
 
-```
-screenshots/
+![Login](screenshots/login.png)
 
-dashboard.png
+---
 
-ship-details.png
+## Dashboard
 
-analytics.png
+![Dashboard](screenshots/dashboard.png)
 
-chatbot.png
+---
 
-login.png
-```
+## Ship Details
+
+![Ship Details](screenshots/ships-details.png)
+
+---
+
+## Analytics
+
+![Analytics](screenshots/analytics.png)
+
+---
+
+## AI Chatbot
+
+![Chatbot](screenshots/chatbot.png)
 
 ---
 
@@ -419,9 +431,9 @@ B.Tech Information Technology
 
 Full Stack Developer | AI Enthusiast
 
-GitHub: https://github.com/yourusername
+GitHub: https://github.com/gunjan-chandnani
 
-LinkedIn: https://linkedin.com/in/yourprofile
+LinkedIn: https://www.linkedin.com/in/gunjan-chandnani-083464284/
 
 ---
 
